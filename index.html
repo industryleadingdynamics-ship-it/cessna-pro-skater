@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Grind an airfield rail on top of a Cessna. A browser arcade game with keyboard and optional hardware controls."><title>Cessna Pro Skater</title>
+<link rel="stylesheet" href="./styles.css">
+<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+</head><body>
+<section class="title-screen" id="titleScreen" aria-label="Cessna Pro Skater title screen">
+<div class="menu-sky" aria-hidden="true"></div>
+<img class="menu-flight" src="./assets/menu-plane.webp" alt="Comic-book roof rider on a jet-boosted Cessna above the clouds" width="1536" height="1024">
+<div class="menu-type"><h1 id="comicTitle"><span>Cessna:</span><span>Pro Skater</span></h1><button type="button" id="playNow">PLAY NOW</button><p class="subtitle">Enjoy responsibly.</p></div>
+</section>
+<main id="arcadeGame" hidden><header class="game-head"><div><p class="eyebrow">IN-FLIGHT ARCADE / HIGH SPEED RING</p><h1>Cessna Pro Skater</h1></div><div class="head-actions"><button type="button" id="backTitle">Title screen</button><button type="button" id="openSetup" title="Controls &amp; settings" aria-label="Controls &amp; settings">⚙ Controls</button></div></header>
+<section class="cabinet" aria-label="Rail grind game">
+<div class="screen">
+ <canvas width="900" height="400" id="scene" aria-label="A human-scale roof rider on a full-size, jet-boosted light airplane, grinding a curved runway rail in a spray of sparks"></canvas>
+ <div class="hud"><span class="score" id="score">00000 PTS</span><aside><span class="score" id="best">BEST 00000</span><button type="button" id="endRun" class="end-run" hidden>End run</button></aside></div>
+ <div class="taxi-floating idle" id="taxiOverlay" aria-label="Ground and taxi">
+  <p id="taxiCall" class="ground-line" role="status">Waiting for clearance.</p>
+  <div class="taxi-buttons"><button type="button" id="taxiLeft" title="Left (Num 4)" aria-label="Taxi left">←</button><button type="button" id="taxiAhead" title="Straight (Num 8)" aria-label="Taxi straight">↑</button><button type="button" id="taxiRight" title="Right (Num 6)" aria-label="Taxi right">→</button></div>
+  <p id="taxiAxisReadout" class="taxi-indicator">Taxi axis not connected.</p>
+ </div>
+ <section class="case-card" id="caseCard" aria-label="Tower case number" hidden>
+  <strong>◉ CELESTIAL GROUND</strong>
+  <p id="caseMessage" role="status">Advise when ready to copy a number.</p>
+  <output id="caseDigits" aria-live="polite"></output>
+  <form id="caseForm" autocomplete="off"><button id="caseRepeat" type="button">Copy / repeat</button><input id="caseInput" aria-label="Four-digit case number" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required><button type="submit">Read back</button></form>
+ </section>
+ <div class="run-card" id="runCard"><div class="run-card-inner"><p class="run-card-title" id="runTitle">RING READY</p><button id="start" type="button">Start grind</button><p id="status" role="status">W / S: thrust · ← / →: balance</p></div></div>
+</div>
+<div class="deck">
+ <section class="flight-panel" aria-label="Flight controls"><h2>FLIGHT CONTROLS</h2><div class="flight-instruments">
+  <div class="recess"><p class="deck-label"><span>L</span><span>BALANCE</span><span>R</span></p><div class="meter" id="balance" role="meter" aria-label="Skater balance" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"><span class="needle" id="needle"></span></div></div>
+  <div class="recess"><p class="deck-label"><output id="power">THRUST 35%</output></p><span aria-hidden="true" class="thrust-track"><i id="thrustBar"></i></span></div>
+ </div></section>
+ <section class="instrument" id="radio" aria-label="Cockpit radio">
+ <div id="tuner"><h2>COM 1 · RADIO</h2>
+ <div class="display"><div class="radio-number"><span>FREQUENCY</span><output id="activeFreq">124.000</output></div><output id="radioSignal">100%</output></div>
+ <div class="radio-commands">
+ <div class="dial-group"><div class="dial"><button id="mhzDown" type="button" title="Decrease MHz" aria-label="Decrease MHz">−</button><button id="mhzUp" type="button" title="Increase MHz" aria-label="Increase MHz">+</button></div><small>MHz</small></div>
+ <div class="dial-group"><div class="dial"><button id="fracDown" type="button" title="Decrease kHz" aria-label="Decrease kHz">−</button><button id="fracUp" type="button" title="Increase kHz" aria-label="Increase kHz">+</button></div><small>kHz</small></div>
+ <button id="repeat" type="button" title="Repeat radio call">REPEAT</button>
+ </div><p id="radioCall" class="radio-line" role="status">Tower standing by.</p></div></section>
+</div></section>
+<dialog id="setup" class="settings-panel" aria-labelledby="settingsTitle">
+<div class="settings-head"><h2 id="settingsTitle">Controls &amp; settings</h2><button type="button" id="closeSetup" aria-label="Close settings">Done</button></div>
+<div class="settings-section"><label>Input <select id="mode"><option value="keys" selected>Keyboard</option><option value="consolidated">Consolidated</option><option value="wheel">Scroll wheel</option><option value="single">One rudder axis</option></select></label><label><input type="checkbox" id="tower" checked> Tower challenge</label><label><input type="checkbox" id="voice" checked> Voice callouts</label></div>
+<p class="setup-note">Move each USB controller once so the browser can see it. Click Bind with the control at rest, move only that control, then click Save while holding it.</p>
+<div class="binding-cards" id="bindings"></div>
+<div class="settings-section"><button id="rudder" type="button">Bind rudder</button><button id="throttle" type="button">Bind thrust</button><button id="taxiAxis" type="button">Bind taxi axis</button><label><input id="flipTaxi" type="checkbox"> Flip axis</label></div>
+<div class="settings-section"><button id="clear" type="button">Clear bindings</button></div>
+<p class="setup-note" id="calstatus" role="status">Centered for rudder; idle for thrust.</p>
+<button id="cancelBinding" type="button" hidden>Cancel assignment</button>
+<section class="input-test" aria-labelledby="inputTestTitle">
+ <h3 id="inputTestTitle">Controller test &amp; assign</h3>
+ <p>Press a button or move an axis on each controller with this page focused. Only controllers the browser exposes appear here. Meters show corrected direction for known hardware. A centered rudder reads about 50%; releasing a toe brake should read near 0%.</p>
+ <p>To assign a specific axis, leave it at rest, then choose a control beside its meter. Hold the requested position and use the Save button above.</p>
+ <div id="controllerInventory"></div>
+ <p>Last keyboard / wheel input: <output id="inputEvent">None yet</output></p>
+</section>
+<p class="setup-note">Keyboard: W / S adjusts thrust; ← / → balances. COM 1: use the MHz and kHz buttons to tune directly, or Num 7 / 9 for MHz and Num 1 / 3 for kHz.</p>
+</dialog>
+<p class="foot">This page reads controllers only. It does not stop your simulator from reading them. Test with the sim closed or use a sim profile with these axes unbound. Keep the game visible while playing.</p>
+</main>
+<script src="./game.js" defer></script></body></html>
